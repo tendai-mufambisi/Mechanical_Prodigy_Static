@@ -8,6 +8,16 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
     <link rel="icon" href="images/logo.jpg" type="image/jpeg">
+    <meta name="description" content="Quality metal products custom-built in Zimbabwe by Mechanical Prodigy Engineering. Call or WhatsApp for a quote.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="product">
+    <meta property="og:url" content="https://mechanicalprodigy.co.zw/product.html">
+    <meta property="og:title" content="Product — Mechanical Prodigy Engineering">
+    <meta property="og:description" content="Quality metal products custom-built in Zimbabwe by Mechanical Prodigy Engineering.">
+    <meta property="og:image" content="https://mechanicalprodigy.co.zw/images/logo.jpg">
+    <meta property="og:site_name" content="Mechanical Prodigy Engineering">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json" id="product-schema"></script>
     <style>
         :root {
             --primary-red: #D32F2F;
@@ -91,10 +101,29 @@
                 return;
             }
 
-            // Update page title
+            // Update page title, meta tags, and Product JSON-LD schema
             document.title = product.name + ' - Mechanical Prodigy Engineering';
 
             var img = product.image || FALLBACK_PRODUCT_IMG;
+            var shortDesc = product.description.substring(0, 155);
+            document.querySelector('meta[name="description"]').setAttribute('content', shortDesc);
+            document.querySelector('meta[property="og:title"]').setAttribute('content', product.name + ' — Mechanical Prodigy Engineering');
+            document.querySelector('meta[property="og:description"]').setAttribute('content', shortDesc);
+            document.querySelector('meta[property="og:image"]').setAttribute('content', 'https://mechanicalprodigy.co.zw/' + img);
+            document.getElementById('product-schema').textContent = JSON.stringify({
+                "@context": "https://schema.org/",
+                "@type": "Product",
+                "name": product.name,
+                "image": ["https://mechanicalprodigy.co.zw/" + img],
+                "description": product.description,
+                "brand": {"@type": "Brand", "name": "Mechanical Prodigy Engineering"},
+                "offers": {
+                    "@type": "Offer",
+                    "availability": product.available ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+                    "priceCurrency": "USD",
+                    "seller": {"@type": "Organization", "name": "Mechanical Prodigy Engineering"}
+                }
+            });
             var stockClass = product.available ? 'in-stock' : 'out-of-stock';
             var stockIcon  = product.available ? 'fa-check-circle' : 'fa-times-circle';
             var stockText  = product.available ? 'In stock' : 'Out of stock';
@@ -109,7 +138,6 @@
                     </div>
                     <div class="col-md-6">
                         <h1 class="product-title">${product.name}</h1>
-                        <div class="product-price">$${product.price}</div>
                         <div class="stock-status ${stockClass}">
                             <i class="fas ${stockIcon} me-2"></i>${stockText}
                         </div>

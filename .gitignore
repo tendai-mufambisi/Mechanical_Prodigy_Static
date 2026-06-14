@@ -1,0 +1,13 @@
+# Large binary assets — push separately or via GitHub web UI on a fast connection
+*.mp4
+*.mov
+*.avi
+images/products/*.jpeg
+images/products/*.jpg
+images/products/*.webp
+images/projects/
+images/new_images_and_videos/
+
+# OS junk
+.DS_Store
+Thumbs.db
